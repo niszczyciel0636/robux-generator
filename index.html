@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FREE ROBUX GENERATOR</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background-color: #050a05;
+      color: #00ff66;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #0b140b;
+      border: 2px solid #00ff66;
+      border-radius: 12px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.25);
+    }
+
+    h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(0, 255, 102, 0.7);
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      background-color: #050a05;
+      color: #00ff66;
+      border: 2px solid #00aa44;
+      border-radius: 6px;
+      outline: none;
+      text-align: center;
+    }
+
+    input[type="text"]:focus {
+      border-color: #00ff66;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+    }
+
+    input[type="text"]::placeholder {
+      color: #007733;
+    }
+
+    #generate-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background-color: #00ff66;
+      color: #050a05;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+      margin-bottom: 14px;
+    }
+
+    #generate-btn:hover:not(:disabled) {
+      background-color: #00cc52;
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.6);
+    }
+
+    #generate-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    #generate-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .loader-box {
+      display: none;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .loader-status {
+      font-size: 14px;
+      color: #66ffaa;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background-color: #050a05;
+      border: 1px solid #00ff66;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background-color: #00ff66;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.7);
+      transition: width 0.12s linear;
+    }
+
+    .amounts-label {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #66ffaa;
+    }
+
+    .amounts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .amount-btn {
+      padding: 10px 5px;
+      font-size: 14px;
+      font-weight: bold;
+      background-color: #050a05;
+      color: #00ff66;
+      border: 1px solid #00aa44;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .amount-btn:hover:not(:disabled) {
+      border-color: #00ff66;
+      background-color: #0e2412;
+    }
+
+    .amount-btn.active {
+      background-color: #00ff66;
+      color: #050a05;
+      border-color: #00ff66;
+    }
+
+    #error-msg {
+      color: #ff4444;
+      font-weight: bold;
+      margin-top: 15px;
+      min-height: 22px;
+      font-size: 14px;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .modal-box {
+      position: relative;
+      background-color: #0b140b;
+      border: 2px solid #00ff66;
+      border-radius: 10px;
+      padding: 34px 28px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.35);
+    }
+
+    .close-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      background-color: #222;
+      color: #ff5555;
+      border: 1px solid #ff5555;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .close-x:hover {
+      background-color: #ff5555;
+      color: #050a05;
+    }
+
+    .modal-box h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #ffaa00;
+    }
+
+    .modal-box p {
+      font-size: 15px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      text-transform: uppercase;
+    }
+
+    #ok-btn, #yes-btn {
+      background-color: #00ff66;
+      color: #050a05;
+    }
+
+    #no-btn {
+      background-color: #222;
+      color: #ff5555;
+      border: 1px solid #ff5555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>FREE ROBUX GENERATOR</h1>
+
+    <div class="input-group">
+      <input type="text" id="nickname" placeholder="Wpisz swój nick...">
+    </div>
+
+    <button id="generate-btn" onclick="sprawdzGracza()">GENERATE</button>
+
+    <div class="loader-box" id="loader-box">
+      <div class="loader-status">
+        <span id="loader-label">Tworzenie generatora...</span>
+        <span id="loader-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="amounts-label">Wybierz ilość:</div>
+    <div class="amounts-grid">
+      <button class="amount-btn active" onclick="wybierzIlosc(this, '1')">1</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '5')">5</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '10')">10</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '100')">100</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '1000')">1000</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '15000')">15000</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '40000')">40000</button>
+      <button class="amount-btn" onclick="wybierzIlosc(this, '1 milion')">1 milion</button>
+    </div>
+
+    <div id="error-msg"></div>
+  </div>
+
+  <!-- Krok 1: Ostrzeżenie -->
+  <div class="modal-overlay" id="warning-modal">
+    <div class="modal-box">
+      <button class="close-x" onclick="resetujStrone()" aria-label="Zamknij">X</button>
+      <h2>OSTRZEŻENIE</h2>
+      <p id="warning-text">
+        Uwaga! Nawet jak wpiszesz fake nick, to i tak polecą Robuxy — lepiej się nawróć i zamknij przez X, albo kliknij OK, żeby iść dalej.
+      </p>
+      <div class="modal-buttons">
+        <button class="modal-btn" id="ok-btn" onclick="pokazZgode()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Krok 2: Zgoda na pobranie -->
+  <div class="modal-overlay" id="consent-modal">
+    <div class="modal-box">
+      <h2>POTWIERDZENIE</h2>
+      <p id="consent-text">Czy wyrażasz zgodę na pobranie generatora?</p>
+      <div class="modal-buttons">
+        <button class="modal-btn" id="yes-btn" onclick="startTworzenieGeneratora()">TAK</button>
+        <button class="modal-btn" id="no-btn" onclick="resetujStrone()">NIE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let wybranaIlosc = "1";
+    let aktualnyNick = "";
+    let trwaLadowanie = false;
+
+    function wybierzIlosc(przycisk, ilosc) {
+      if (trwaLadowanie) return;
+      document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('active'));
+      przycisk.classList.add('active');
+      wybranaIlosc = ilosc;
+    }
+
+    function sprawdzGracza() {
+      if (trwaLadowanie) return;
+
+      const nickInput = document.getElementById('nickname').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+
+      if (nickInput === "") {
+        errorMsg.textContent = "ERROR: Wpisz najpierw nick gracza!";
+        return;
+      }
+
+      aktualnyNick = nickInput;
+      errorMsg.textContent = "";
+
+      document.getElementById('warning-text').textContent =
+        "Gracz: " + aktualnyNick + " (" + wybranaIlosc + " Robux). Uwaga! Nawet jak wpiszesz fake nick, to i tak polecą Robuxy — lepiej się nawróć i zamknij przez X, albo kliknij OK.";
+      document.getElementById('warning-modal').style.display = "flex";
+    }
+
+    function pokazZgode() {
+      document.getElementById('warning-modal').style.display = "none";
+      document.getElementById('consent-text').textContent =
+        "Gracz: " + aktualnyNick + " (" + wybranaIlosc + " Robux). Czy wyrażasz zgodę na pobranie generatora?";
+      document.getElementById('consent-modal').style.display = "flex";
+    }
+
+    function resetujStrone() {
+      location.reload();
+    }
+
+    function startTworzenieGeneratora() {
+      if (trwaLadowanie) return;
+      trwaLadowanie = true;
+
+      document.getElementById('consent-modal').style.display = "none";
+      document.getElementById('generate-btn').disabled = true;
+      document.getElementById('nickname').disabled = true;
+      document.querySelectorAll('.amount-btn').forEach(btn => btn.disabled = true);
+
+      const loaderBox = document.getElementById('loader-box');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderPercent = document.getElementById('loader-percent');
+      const progressFill = document.getElementById('progress-fill');
+
+      loaderBox.style.display = "block";
+      loaderLabel.textContent = "Tworzenie generatora...";
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        const krok = Math.floor(Math.random() * 8) + 4;
+        progress = Math.min(100, progress + krok);
+
+        progressFill.style.width = progress + "%";
+        loaderPercent.textContent = progress + "%";
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          loaderLabel.textContent = "Tworzenie generatora zakończone — pobieranie...";
+
+          const link = document.createElement('a');
+          link.href = 'Robux-generator.zip';
+          link.download = 'Robux-generator.zip';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          setTimeout(() => {
+            location.reload();
+          }, 1800);
+        }
+      }, 140);
+    }
+  </script>
+
+</body>
+</html>
